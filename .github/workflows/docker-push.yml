@@ -6,10 +6,15 @@ on:
   pull_request:
     branches: [ main, master ]
 
+env:
+  DOCKER_HUB_USER: ${{ secrets.DOCKER_HUB_USER }}
+  DOCKER_HUB_REPO: php-env
+  PHP_VERSION: 8.4
+
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -29,7 +34,7 @@ jobs:
           context: .
           file: ./Dockerfile.fpm-alpine
           push: true
-          tags: mafio69/php-env:8.4-fpm-alpine
+          tags: ${{ env.DOCKER_HUB_USER }}/${{ env.DOCKER_HUB_REPO }}:${{ env.PHP_VERSION }}-fpm-alpine
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -39,6 +44,6 @@ jobs:
           context: .
           file: ./Dockerfile.apache
           push: true
-          tags: mafio69/php-env:8.4-apache
+          tags: ${{ env.DOCKER_HUB_USER }}/${{ env.DOCKER_HUB_REPO }}:${{ env.PHP_VERSION }}-apache
           cache-from: type=gha
           cache-to: type=gha,mode=max
