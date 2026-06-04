@@ -11,10 +11,11 @@ Shared Docker base images for PHP projects. Centralized configuration for consis
 
 - **PHP 8.4** - Latest stable PHP version
 - **Composer** - Pre-installed and configured
-- **Common Extensions** - pdo, pdo_mysql, mysqli, zip, sockets, pcntl
-- **Development Tools** - Git, unzip, bash, curl
+- **Common Extensions** - pdo, pdo_mysql, pdo_sqlite, mysqli, zip, sockets, pcntl, ssh2
+- **Development Tools** - Git, unzip, bash, curl, SSH clients
 - **GITHUB_TOKEN Support** - For Composer private repositories
 - **Optimized for Development** - Small Alpine images for fpm-alpine, full Debian for apache
+- **SSH Support** - Full SSH2 extension for remote connections
 
 ## Architecture
 
@@ -110,6 +111,7 @@ docker push mafio69/php-env:8.4-apache
 - **Size:** ~150MB
 - **Use Case:** Production deployments, resource-constrained environments
 - **Additional Tools:** Supervisor, SSH, SQLite, Linux headers
+- **PHP Extensions:** pdo, pdo_mysql, pdo_sqlite, mysqli, zip, sockets, pcntl, ssh2
 
 ### apache
 - **Base:** Debian
@@ -117,6 +119,7 @@ docker push mafio69/php-env:8.4-apache
 - **Size:** ~500MB
 - **Use Case:** Development, compatibility testing
 - **Additional Tools:** Xdebug, SSL certificates
+- **PHP Extensions:** pdo, pdo_mysql, pdo_sqlite, mysqli, zip, ssh2
 
 ## Troubleshooting
 

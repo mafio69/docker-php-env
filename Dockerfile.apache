@@ -5,10 +5,12 @@ RUN apt-get update && apt-get install -y \
     git \
     unzip \
     libzip-dev \
+    libssh2-1-dev \
+    libsqlite3-dev \
     ssl-cert \
-    && docker-php-ext-install pdo pdo_mysql mysqli zip \
-    && pecl install xdebug \
-    && docker-php-ext-enable xdebug
+    && docker-php-ext-install pdo pdo_mysql mysqli zip pdo_sqlite \
+    && pecl install xdebug ssh2 \
+    && docker-php-ext-enable xdebug ssh2
 
 # Enable Apache mod_rewrite and mod_ssl
 RUN a2enmod rewrite ssl
