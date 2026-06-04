@@ -1,0 +1,29 @@
+FROM php:8.4-fpm-alpine
+
+# Install dependencies
+RUN apk add --no-cache \
+    nginx \
+    bash \
+    curl \
+    git \
+    unzip \
+    sqlite \
+    sqlite-dev \
+    oniguruma-dev \
+    libzip-dev \
+    tzdata \
+    supervisor \
+    linux-headers \
+    openssh-client \
+    openssh-server \
+    sshpass \
+    && docker-php-ext-install pdo pdo_sqlite pdo_mysql sockets pcntl
+
+# Install Composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+# Use GITHUB_TOKEN arg if provided
+ARG GITHUB_TOKEN
+RUN if [ -n "$GITHUB_TOKEN" ]; then composer config -g github-oauth.github.com "$GITHUB_TOKEN"; fi
+
+WORKDIR /var/www/html
